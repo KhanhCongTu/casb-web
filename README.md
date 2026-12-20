@@ -1,36 +1,27 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CASB Keyboard — website
 
-## Getting Started
+Node.js 24. Next.js (App Router) + Tailwind CSS 4 + Framer Motion. Xuất tĩnh (`output: 'export'`) nên deploy được lên GitHub Pages, Netlify, Vercel.
 
-First, run the development server:
+## Chạy
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # tạo thư mục out/ (file tĩnh)
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Chỉnh nội dung
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Việc | Sửa ở |
+|---|---|
+| Số điện thoại, Zalo, Facebook, Instagram | `lib/site.ts` |
+| Thêm / sửa / xóa sản phẩm | `data/products.json` (bỏ `"draft": true` để hiện) |
+| Ảnh sản phẩm | bỏ file vào `public/products/<slug>/`, rồi điền `photos` trong JSON, ví dụ `["/products/casb-neon-65/1.webp"]` |
+| Màu keycap | `lib/colorways.ts` |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Sản phẩm chưa có ảnh sẽ dùng ảnh bàn phím minh họa vẽ bằng code.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **GitHub Pages:** push lên nhánh `main`, vào Settings → Pages → Source: GitHub Actions. Workflow ở `.github/workflows/pages.yml` tự đặt `NEXT_PUBLIC_BASE_PATH=/<tên-repo>`.
+- **Netlify:** nối repo, đã có `netlify.toml` (build `npm run build`, publish `out`). Không đặt `NEXT_PUBLIC_BASE_PATH`. Nên đặt `NEXT_PUBLIC_SITE_URL` thành tên miền thật.

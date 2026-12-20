@@ -1,26 +1,103 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@theme {
+  --color-bg: #0e0e10;
+  --color-s1: #16161a;
+  --color-s2: #1f1f25;
+  --color-tx: #f3f0e8;
+  --color-mu: #9d9da8;
+  --color-red: #e5231f;
+  --color-lime: #d6ff2b;
+  --color-cream: #f3f0e8;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --font-display: var(--font-bricolage), "Be Vietnam Pro", system-ui, sans-serif;
+  --font-sans: var(--font-vn), system-ui, sans-serif;
+  --animate-marquee: marquee 28s linear infinite;
+  --animate-ping-slow: ping-slow 2s infinite;
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  @keyframes ping-slow {
+    to {
+      transform: scale(1.5);
+      opacity: 0;
+    }
   }
 }
 
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+}
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-bg);
+  color: var(--color-tx);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--color-lime);
+  color: #111;
+}
+
+/* ---- bàn phím SVG ---- */
+.k {
+  cursor: pointer;
+}
+.k .kt {
+  transition: transform 0.07s;
+}
+.k.p .kt {
+  transform: translateY(4px);
+}
+.k text {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  pointer-events: none;
+  user-select: none;
+}
+.tilt {
+  width: 100%;
+  height: 100%;
+  transform: perspective(900px) rotateX(38deg) rotateZ(-10deg) scale(0.88);
+  filter: drop-shadow(0 24px 22px rgba(0, 0, 0, 0.5));
+}
+.kb-html,
+.kb-html svg,
+.kb-html img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---- tiện ích ---- */
+.eyebrow-bar {
+  width: 18px;
+  height: 8px;
+  background: repeating-linear-gradient(90deg, currentColor 0 4px, transparent 4px 8px);
+}
+.text-stroke {
+  -webkit-text-stroke: 2px var(--color-tx);
+  color: transparent;
+}
+@media (max-width: 640px) {
+  .text-stroke {
+    -webkit-text-stroke-width: 1.5px;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }
